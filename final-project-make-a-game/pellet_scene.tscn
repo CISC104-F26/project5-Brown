@@ -13,7 +13,7 @@ radius = 20.415846
 [node name="Pellet_Scene" type="Node2D" unique_id=852138300]
 
 [node name="Seed_Pellet" type="RigidBody2D" parent="." unique_id=1196154231]
-position = Vector2(456, 253)
+position = Vector2(510, 423)
 physics_material_override = SubResource("PhysicsMaterial_5clau")
 gravity_scale = 0.0
 script = ExtResource("1_gljyo")

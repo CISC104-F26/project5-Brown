@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dvmy0t76e6imw"]
+
+[ext_resource type="Texture2D" uid="uid://b6b7l7vquv55y" path="res://export.png-3.webp" id="1_872xe"]
+[ext_resource type="Script" uid="uid://cjn5aycjkicam" path="res://falling_button.gd" id="1_j3bfv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5clau"]
+radius = 38.0
+
+[node name="FallingButton" type="Area2D" unique_id=1346773542]
+scale = Vector2(1, 1.0057987)
+script = ExtResource("1_j3bfv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1591945706]
+position = Vector2(-2, 0)
+scale = Vector2(0.25619486, -0.2548156)
+texture = ExtResource("1_872xe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=232926993]
+shape = SubResource("CircleShape2D_5clau")

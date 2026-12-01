@@ -1,16 +1,20 @@
 [gd_scene format=3 uid="uid://cmvx486q2iq6y"]
 
-[ext_resource type="Texture2D" uid="uid://cjvlkx0d4uk7f" path="res://icon.svg" id="1_asmr2"]
+[ext_resource type="Texture2D" uid="uid://b6b7l7vquv55y" path="res://export.png-3.webp" id="1_asmr2"]
+[ext_resource type="Script" uid="uid://botm3soywmgkq" path="res://falling_object_scene.gd" id="1_i7plw"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5clau"]
 radius = 74.24284
 
 [node name="FallingObject_Scene" type="Node2D" unique_id=82418718]
+script = ExtResource("1_i7plw")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=984642670]
+[node name="button" type="Area2D" parent="." unique_id=984642670]
 
-[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=151728600]
+[node name="Sprite2D" type="Sprite2D" parent="button" unique_id=151728600]
+position = Vector2(-2.999997, 2.5000017)
+scale = Vector2(0.509091, 0.51212126)
 texture = ExtResource("1_asmr2")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2133054105]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="button" unique_id=2133054105]
 shape = SubResource("CircleShape2D_5clau")

@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://hnfubwooqarq" path="res://player.gd" id="3_d5x1h"]
 [ext_resource type="PackedScene" uid="uid://cimyaw2d0bxlr" path="res://pellet_scene.tscn" id="4_d5x1h"]
 [ext_resource type="Texture2D" uid="uid://4sgcm8ad13md" path="res://export.png.webp" id="5_hq1ik"]
+[ext_resource type="PackedScene" uid="uid://bwbavajj1bkjx" path="res://fallingquarterscene.tscn" id="6_hq1ik"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5clau"]
 size = Vector2(1402, 36)
@@ -68,3 +69,8 @@ position = Vector2(1115, 315)
 rotation = -1.5707964
 scale = Vector2(0.30956376, 0.4607366)
 texture = ExtResource("2_8mm7a")
+
+[node name="fallingquarterscene" parent="." unique_id=413133120 instance=ExtResource("6_hq1ik")]
+position = Vector2(229, 0)
+
+[connection signal="body_entered" from="fallingquarterscene" to="Player" method="_on_fallingquarterscene_body_entered"]
