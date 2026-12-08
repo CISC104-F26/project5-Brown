@@ -11,7 +11,7 @@ var shoot_timer: Timer
 func _ready() -> void:
 	add_to_group("pellet")
 	
-	
+	 
 	shoot_timer = Timer.new()
 	shoot_timer.one_shot = true
 	shoot_timer.wait_time = shoot_cooldown

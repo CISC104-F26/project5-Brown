@@ -37,12 +37,12 @@ texture = ExtResource("2_8mm7a")
 position = Vector2(618, 660)
 shape = SubResource("RectangleShape2D_5clau")
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=1348944150]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1348944150 groups=["player"]]
 scale = Vector2(0.9989892, 1)
 script = ExtResource("3_d5x1h")
 Seed_Pellet = ExtResource("4_d5x1h")
 
-[node name="Hamsterimg\\" type="Sprite2D" parent="Player" unique_id=75584007]
+[node name="Hamsterimg" type="Sprite2D" parent="Player" unique_id=75584007]
 position = Vector2(507, 539.5)
 scale = Vector2(0.2685026, 0.26833335)
 texture = ExtResource("5_hq1ik")
