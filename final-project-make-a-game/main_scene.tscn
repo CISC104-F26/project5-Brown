@@ -2,10 +2,15 @@
 
 [ext_resource type="Script" uid="uid://c6oaijj8swb8e" path="res://main_scene.gd" id="1_0f027"]
 [ext_resource type="Texture2D" uid="uid://dappoccxdr6tq" path="res://export.png-2.webp" id="2_8mm7a"]
+[ext_resource type="Script" uid="uid://dvu7hci4mfxsk" path="res://floor.gd" id="2_66tet"]
 [ext_resource type="Script" uid="uid://hnfubwooqarq" path="res://player.gd" id="3_d5x1h"]
 [ext_resource type="PackedScene" uid="uid://cimyaw2d0bxlr" path="res://pellet_scene.tscn" id="4_d5x1h"]
 [ext_resource type="Texture2D" uid="uid://4sgcm8ad13md" path="res://export.png.webp" id="5_hq1ik"]
 [ext_resource type="PackedScene" uid="uid://bwbavajj1bkjx" path="res://fallingquarterscene.tscn" id="6_hq1ik"]
+[ext_resource type="Script" uid="uid://dxhx2x1e81poy" path="res://quarter_spawner.gd" id="7_nfk4m"]
+[ext_resource type="PackedScene" uid="uid://dvmy0t76e6imw" path="res://falling_button.tscn" id="9_7ycvg"]
+[ext_resource type="Script" uid="uid://nkkt7sxiyh10" path="res://canvas_layer.gd" id="10_qwutr"]
+[ext_resource type="Texture2D" uid="uid://cxgex13mlf3xk" path="res://unnamed-2.png" id="11_671wp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5clau"]
 size = Vector2(1402, 36)
@@ -20,7 +25,8 @@ size = Vector2(3, 683)
 [node name="Main_Scene" type="Node2D" unique_id=1151560623]
 script = ExtResource("1_0f027")
 
-[node name="Floor" type="StaticBody2D" parent="." unique_id=2141637806]
+[node name="Floor" type="StaticBody2D" parent="." unique_id=2141637806 groups=["floor"]]
+script = ExtResource("2_66tet")
 
 [node name="Placeholder_floor" type="Sprite2D" parent="Floor" unique_id=540166300]
 position = Vector2(585, 620.00006)
@@ -32,15 +38,16 @@ position = Vector2(618, 660)
 shape = SubResource("RectangleShape2D_5clau")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1348944150]
+scale = Vector2(0.9989892, 1)
 script = ExtResource("3_d5x1h")
 Seed_Pellet = ExtResource("4_d5x1h")
 
-[node name="Placeholder_img" type="Sprite2D" parent="Player" unique_id=75584007]
+[node name="Hamsterimg\\" type="Sprite2D" parent="Player" unique_id=75584007]
 position = Vector2(507, 539.5)
 scale = Vector2(0.2685026, 0.26833335)
 texture = ExtResource("5_hq1ik")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1650789718]
+[node name="Hamstercollide" type="CollisionShape2D" parent="Player" unique_id=1650789718]
 position = Vector2(505, 542)
 shape = SubResource("CapsuleShape2D_5clau")
 
@@ -70,7 +77,29 @@ rotation = -1.5707964
 scale = Vector2(0.30956376, 0.4607366)
 texture = ExtResource("2_8mm7a")
 
-[node name="fallingquarterscene" parent="." unique_id=413133120 instance=ExtResource("6_hq1ik")]
-position = Vector2(229, 0)
+[node name="quarter_spawner" type="Node2D" parent="." unique_id=1969959693]
+scale = Vector2(1.0011021, 1.0071214)
+script = ExtResource("7_nfk4m")
+fallingquarterscene = ExtResource("6_hq1ik")
+fallingbuttonscene = ExtResource("9_7ycvg")
 
-[connection signal="body_entered" from="fallingquarterscene" to="Player" method="_on_fallingquarterscene_body_entered"]
+[node name="heartstuff" type="CanvasLayer" parent="." unique_id=699368379 groups=["heart"]]
+script = ExtResource("10_qwutr")
+
+[node name="hearts" type="HBoxContainer" parent="heartstuff" unique_id=1861361391]
+offset_left = 47.000004
+offset_right = 255.0
+offset_bottom = 200.0
+scale = Vector2(0.47853804, 0.39999926)
+
+[node name="Heart1" type="TextureRect" parent="heartstuff/hearts" unique_id=1885164434]
+layout_mode = 2
+texture = ExtResource("11_671wp")
+
+[node name="Heart2" type="TextureRect" parent="heartstuff/hearts" unique_id=1265328835]
+layout_mode = 2
+texture = ExtResource("11_671wp")
+
+[node name="Heart3" type="TextureRect" parent="heartstuff/hearts" unique_id=1007878539]
+layout_mode = 2
+texture = ExtResource("11_671wp")

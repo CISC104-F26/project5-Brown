@@ -7,10 +7,10 @@
 radius = 38.0
 
 [node name="FallingButton" type="Area2D" unique_id=1346773542]
-scale = Vector2(1, 1.0057987)
+scale = Vector2(0.59999627, 0.64579844)
 script = ExtResource("1_j3bfv")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1591945706]
+[node name="buttonimg" type="Sprite2D" parent="." unique_id=1591945706]
 position = Vector2(-2, 0)
 scale = Vector2(0.25619486, -0.2548156)
 texture = ExtResource("1_872xe")

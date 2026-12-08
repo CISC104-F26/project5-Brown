@@ -11,7 +11,8 @@ func _process(delta: float) -> void:
 	pass
 
 func _on_restart_pressed() -> void:
-	get_tree().reload_current_scene()
+	Global.quarters_hit = 0
+	get_tree().change_scene_to_file("res://main_scene.tscn")
 	pass # Replace with function body.
 
 

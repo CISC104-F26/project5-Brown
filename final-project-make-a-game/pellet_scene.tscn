@@ -10,7 +10,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_ijiyq"]
 radius = 20.415846
 
-[node name="Pellet_Scene" type="Node2D" unique_id=852138300]
+[node name="Pellet_Scene" type="Node2D" unique_id=852138300 groups=["pellet"]]
 
 [node name="Seed_Pellet" type="RigidBody2D" parent="." unique_id=1196154231]
 position = Vector2(510, 423)

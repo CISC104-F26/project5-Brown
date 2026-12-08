@@ -1,12 +1,13 @@
 extends RigidBody2D
+
 var move_speed = 350
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	add_to_group("pellet")
+	gravity_scale = 0
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	position=position+Vector2(0,-1)*move_speed*delta
-	pass
+	position += Vector2(0, -1) * move_speed * delta
+	
+	if global_position.y < -50:
+		queue_free()
